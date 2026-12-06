@@ -11,5 +11,7 @@ urlpatterns = [
     path("kalkulacka/", views.kalkulacka, name="kalkulacka"),
     path("obdlznik/", views.obdlznik, name="obdlznik"),
     path("vek/", views.vek, name="vek"),
+    path("du2_vizitka/", views.du2_vizitka, name="du2_vizitka"),
+    path("teplota/", views.du3_teplota, name="du3_teplota"),
 
 ]

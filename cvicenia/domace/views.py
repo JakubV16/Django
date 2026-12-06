@@ -37,3 +37,7 @@ def du3_teplota(request):
     return render(request, "domace/du3_teplota.html", {
         "vysledok": vysledok
     })
+
+def du_index(request):
+    return render(request, 'domace/du_index.html')
+

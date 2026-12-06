@@ -1,3 +1,6 @@
+{% extends "ulohy/base.html" %}
+{% block obsah %}
+
 <h1>Prevod teploty</h1>
 
 <form method="POST">
@@ -18,3 +21,5 @@
 {% if vysledok %}
     <h2>Výsledok: {{ vysledok }}</h2>
 {% endif %}
+
+{% endblock %}

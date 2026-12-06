@@ -1,3 +1,6 @@
+{% extends "ulohy/base.html" %}
+{% block obsah %}
+
 <h1>Moja vizitka</h1>
 
 <p>Meno: {{ meno }}</p>
@@ -17,3 +20,5 @@
         <li>{{ predmet }}</li>
     {% endfor %}
 </ul>
+
+{% endblock %}

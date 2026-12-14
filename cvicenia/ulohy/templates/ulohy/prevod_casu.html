@@ -1,0 +1,50 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}prevod času{% endblock %}
+{% block obsah %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h1>Prevod času</h1>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Zadaj hodnotu</label>
+                        <input type="number" step="any" name="hodnota" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Z jednotky</label>
+                        <select name="z" class="form-select">
+                            <option value="sekundy">Sekundy</option>
+                            <option value="minuty">Minúty</option>
+                            <option value="hodiny">Hodiny</option>
+                            <option value="dni">Dni</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Na jednotku</label>
+                        <select name="na" class="form-select">
+                            <option value="sekundy">Sekundy</option>
+                            <option value="minuty">Minúty</option>
+                            <option value="hodiny">Hodiny</option>
+                            <option value="dni">Dni</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">Previesť</button>
+            </form>
+
+            {% if vysledok != None %}
+                <div class="alert alert-info mt-3">
+                    <h4>Výsledok: {{ vysledok }}</h4>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

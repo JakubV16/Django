@@ -20,15 +20,17 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menu">
-        <div class="navbar-nav">
+        <div class="navbar-nav flex-row flex-wrap" >
           <a class="nav-link" href="{% url 'pozdrav' %}">Pozdrav</a>
           <a class="nav-link" href="{% url 'sucet' %}"><i class="bi bi-plus-slash-minus"></i> Súčet</a>
           <a class="nav-link" href="{% url 'obdlznik' %}">Obdlžník</a>
-          <a class="nav-link" href="{% url 'kalkulacka' %}">kalulacka</a>
+          <a class="nav-link" href="{% url 'kalkulacka' %}">kalkulacka</a>
           <a class="nav-link" href="{% url 'o_mne' %}">O mne</a>
           <a class="nav-link" href="{% url 'vek' %}">vek</a>
           <a class="nav-link" href="{% url 'rozvrh' %}">rozvrh</a>
           <a class="nav-link" href="{% url 'du_index' %}">Domáce úlohy</a>
+          <a class="nav-link" href="{% url 'bmi' %}">BMI</a>
+          <a class="nav-link" href="{% url 'prevod_casu' %}">Prevod času</a>
          
         </div>
       </div>

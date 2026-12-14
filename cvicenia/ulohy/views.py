@@ -36,28 +36,6 @@ def sucet(request):
     return render(request, "ulohy/sucet.html", {"vysledok": vysledok})
 
 
-
-def kalkulacka(request):
-    vysledok = None
-
-    if request.method == "POST":
-        a = int(request.POST["a"])
-        b = int(request.POST["b"])
-        operacia = request.POST["operacia"]
-
-        if operacia == "+":
-            vysledok = a + b
-        elif operacia == "-":
-            vysledok = a - b
-        elif operacia == "*":
-            vysledok = a * b
-
-    return render(request, "ulohy/kalkulacka.html", {
-        "vysledok": vysledok
-    })
-
-
-
 def obdlznik(request):
     obvod = None
     obsah = None
@@ -117,5 +95,111 @@ def du3_teplota(request):
             vysledok = str(vysledok) + " °C"
 
     return render(request, "domace/du3_teplota.html", {
+        "vysledok": vysledok
+    })
+
+
+
+def bmi(request):
+    vysledok = None
+    kategoria = ""
+
+    if request.method == "POST":
+        try:
+            hmotnost = float(request.POST.get("hmotnost"))
+            vyska = float(request.POST.get("vyska"))
+
+            if hmotnost <= 0 or vyska <= 0:
+                vysledok = "Zadaj kladné hodnoty."
+            else:
+                vyska = vyska / 100
+                bmi_hodnota = hmotnost / (vyska ** 2)
+
+                if bmi_hodnota < 18.5:
+                    kategoria = "Podváha"
+                elif bmi_hodnota < 25:
+                    kategoria = "Normálna hmotnosť"
+                elif bmi_hodnota < 30:
+                    kategoria = "Nadváha"
+                else:
+                    kategoria = "Obezita"
+
+                vysledok = round(bmi_hodnota, 2)
+
+        except (ValueError, TypeError):
+            vysledok = "Zadaj správne údaje."
+
+    return render(request, "ulohy/bmi.html", {
+        "vysledok": vysledok,
+        "kategoria": kategoria
+    })
+
+
+def prevod_casu(request):
+    vysledok = None
+
+    jednotky = {
+        "sekundy": 1,
+        "minuty": 60,
+        "hodiny": 3600,
+        "dni": 86400
+    }
+
+    if request.method == "POST":
+        try:
+            hodnota = float(request.POST.get("hodnota"))
+            z = request.POST.get("z")
+            na = request.POST.get("na")
+
+            if hodnota < 0:
+                vysledok = "Zadaj kladnú hodnotu."
+            elif z not in jednotky or na not in jednotky:
+                vysledok = "Vyber správne jednotky."
+            else:
+                vysledok = hodnota * jednotky[z] / jednotky[na]
+                vysledok = round(vysledok, 4)
+
+        except (ValueError, TypeError):
+            vysledok = "Zadaj správnu hodnotu."
+
+    return render(request, "ulohy/prevod_casu.html", {
+        "vysledok": vysledok
+    })
+
+
+def kalkulacka(request):
+    vysledok = None
+
+    if request.method == "POST":
+        try:
+            cislo1 = float(request.POST.get("cislo1"))
+            cislo2 = float(request.POST.get("cislo2"))
+            operacia = request.POST.get("operacia")
+
+            if operacia == "+":
+                vysledok = cislo1 + cislo2
+            elif operacia == "-":
+                vysledok = cislo1 - cislo2
+            elif operacia == "*":
+                vysledok = cislo1 * cislo2
+            elif operacia == "/":
+                if cislo2 == 0:
+                    vysledok = "Nulou sa nedá deliť."
+                else:
+                    vysledok = cislo1 / cislo2
+            elif operacia == "%":
+                vysledok = cislo1 * cislo2 / 100
+            elif operacia == "**":
+                vysledok = cislo1 ** cislo2
+            else:
+                vysledok = "Neznáma operácia."
+
+            if isinstance(vysledok, float):
+                vysledok = round(vysledok, 4)
+
+        except (ValueError, TypeError, OverflowError):
+            vysledok = "Zadaj správne čísla."
+
+    return render(request, "ulohy/kalkulacka.html", {
         "vysledok": vysledok
     })
